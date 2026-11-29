@@ -11,7 +11,7 @@ create table if not exists public.admin_emails (
 alter table public.admin_emails enable row level security;   -- aucune politique = aucun accès direct
 
 -- >>> REMPLACE la ligne ci-dessous par TON adresse email d'administrateur (celle que tu utilises pour te connecter) <<<
-insert into public.admin_emails (email) values (lower('lebusinessman008@gmail.com')) on conflict do nothing;
+insert into public.admin_emails (email) values (lower('METS-TON-EMAIL-ICI@exemple.com')) on conflict do nothing;
 
 -- 2) Fonction de vérification d'admin, exécutée côté serveur : email dans la liste ET email confirmé.
 create or replace function public.is_admin()

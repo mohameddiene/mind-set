@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Logo Mind-Set">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d3560"/><stop offset=".55" stop-color="#127a9c"/><stop offset="1" stop-color="#19b8b0"/></linearGradient>
+<radialGradient id="glow" cx=".28" cy=".18" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<radialGradient id="sun" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff6c4"/><stop offset=".6" stop-color="#ffd36a"/><stop offset="1" stop-color="#f3a93a"/></radialGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd978" stop-opacity=".55"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient>
+<linearGradient id="mm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdf3ee"/></linearGradient>
+<linearGradient id="vio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48cf2"/><stop offset="1" stop-color="#7a55d6"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#bg)"/>
+<rect width="512" height="512" fill="url(#glow)" rx="116"/>
+<g transform="translate(256 256) scale(1.0) translate(-256 -256)">
+<circle cx="256" cy="256" r="206" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
+<path d="M256 50 A206 206 0 0 1 441 168" fill="none" stroke="url(#vio)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="441" cy="168" r="11" fill="url(#vio)"/>
+<circle cx="256" cy="236" r="104" fill="url(#halo)"/>
+<circle cx="256" cy="236" r="40" fill="url(#sun)"/>
+<path d="M134 330 L188 250 L226 318" fill="none" stroke="#7fe0d6" stroke-opacity=".35" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M378 330 L324 250 L286 318" fill="none" stroke="#7fe0d6" stroke-opacity=".35" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 396 V236 L256 346 L384 236 V396" fill="none" stroke="#06284a" stroke-opacity=".28" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 9)"/>
+<path d="M128 396 V236 L256 346 L384 236 V396" fill="none" stroke="url(#mm)" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 112 l7 19 19 7 -19 7 -7 19 -7 -19 -19 -7 19 -7z" fill="#ffd978"/>
+<path d="M366 96 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" fill="#ffd978" fill-opacity=".9"/>
+<circle cx="118" cy="168" r="6" fill="#fff" fill-opacity=".75"/>
+<circle cx="404" cy="132" r="4.5" fill="#fff" fill-opacity=".6"/>
+</g>
+</svg>

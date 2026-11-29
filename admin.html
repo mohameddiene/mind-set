@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration — Mind-Set</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <style>
+    :root{--navy:#0b1f44;--gold:#e9c46a;--teal:#138c91;--ink:#12233f;--muted:#5b7380;--line:#e3ebee}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#0b1f44,#16457a);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);padding:max(16px,env(safe-area-inset-top)) 14px 40px}
+    .wrap{max-width:720px;margin:0 auto}.brand{display:flex;align-items:center;gap:10px;color:#fff;margin:6px 0 16px}.brand img{width:40px;height:40px}.brand b{font-size:18px}.brand small{color:var(--gold);display:block;font-size:11px;letter-spacing:2px}
+    .card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 20px 50px #0007;margin-bottom:16px}
+    h1,h2{margin:0 0 10px;font-size:20px}label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
+    input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:13px;font:inherit;background:#fbfdfd}
+    textarea{min-height:90px;resize:vertical}input[type=file]{width:100%;font-size:13px}
+    button,.btn{border:0;border-radius:13px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#0f7f86,#1b4f8a);color:#fff}
+    button.gold{background:var(--gold);color:var(--navy)}button.ghost{background:#eef3f5;color:var(--ink)}button.danger{background:#fde8e8;color:#a32020}button:disabled{opacity:.55;cursor:default}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.msg{min-height:20px;margin-top:12px;font-size:13px}.msg.err{color:#a32020}.msg.ok{color:#0b7a4a}
+    .hint{color:var(--muted);font-size:12px;margin:4px 0 0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    .item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.thumb{flex:none;width:46px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#0b1f44}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .item .info{flex:1;min-width:0}.item .info b{display:block;overflow-wrap:anywhere}.item .info span{font-size:12px;color:var(--muted)}.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;margin-left:6px}.tag.on{background:#e3f6ee;color:#0b7a4a}.tag.off{background:#f1f1f1;color:#666}
+    .item .actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.item .actions button,.item .actions a{padding:8px 11px;font-size:12px;text-decoration:none}
+    code{background:#eef3f5;padding:2px 6px;border-radius:6px;font-size:12px}[hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="./assets/logo.svg" alt=""><div><b>Mind-Set</b><small>ADMINISTRATION</small></div></div>
+
+  <section class="card" id="viewSetup" hidden>
+    <h2>Configuration manquante</h2>
+    <p>Cette page a besoin de la connexion Supabase. Ouvre le fichier <code>config.js</code> et renseigne <code>SUPABASE_URL</code> et <code>SUPABASE_ANON_KEY</code> (clé publique « anon »). Le détail est dans le <code>README.md</code>, partie « Administration ».</p>
+    <p class="hint">Si tu viens de le faire et que tu vois encore ce message, vérifie ta connexion Internet (le client Supabase se charge depuis Internet).</p>
+  </section>
+
+  <section class="card" id="viewLogin" hidden>
+    <h1>Connexion administrateur</h1>
+    <form id="loginForm" autocomplete="on">
+      <label for="email">Adresse email</label><input id="email" type="email" required autocomplete="username">
+      <label for="password">Mot de passe</label><input id="password" type="password" required autocomplete="current-password">
+      <div class="row" style="margin-top:16px"><button type="submit" id="loginBtn">Se connecter</button><button type="button" class="ghost" id="forgotBtn">Mot de passe oublié</button></div>
+      <div class="msg" id="loginMsg" role="status"></div>
+    </form>
+  </section>
+
+  <section class="card" id="viewReset" hidden>
+    <h1>Nouveau mot de passe</h1>
+    <form id="resetForm"><label for="newPassword">Choisis un mot de passe (10 caractères minimum)</label><input id="newPassword" type="password" minlength="10" required autocomplete="new-password">
+      <div class="row" style="margin-top:16px"><button type="submit">Enregistrer</button></div><div class="msg" id="resetMsg" role="status"></div></form>
+  </section>
+
+  <section class="card" id="viewDenied" hidden>
+    <h1>Accès refusé</h1>
+    <p>Ce compte n'est pas autorisé à administrer Mind-Set. Connecte-toi avec l'adresse email administrateur.</p>
+    <button class="ghost" id="deniedOut">Se déconnecter</button>
+  </section>
+
+  <div id="viewAdmin" hidden>
+    <div class="card">
+      <div class="top"><div><h1>Ajouter un livre (PDF)</h1><span class="hint">Connecté : <b id="adminEmail"></b></span></div><button class="ghost" id="logoutBtn">Se déconnecter</button></div>
+      <form id="bookForm">
+        <label for="title">Titre du livre</label><input id="title" type="text" required minlength="3" maxlength="120">
+        <label for="author">Auteur</label><input id="author" type="text" maxlength="80" value="Mind-Set">
+        <label for="category">Catégorie</label><input id="category" type="text" maxlength="60" value="Développement personnel" list="cats">
+        <datalist id="cats"><option value="Psychologie"><option value="Hypersensibilité"><option value="Cerveau"><option value="Force mentale"><option value="Relations humaines"><option value="Gestion du stress"><option value="Développement personnel"></datalist>
+        <label for="description">Description (affichée sur la page de couverture)</label><textarea id="description" maxlength="1000"></textarea>
+        <label for="pdf">Fichier PDF du livre (50 Mo maximum)</label><input id="pdf" type="file" accept="application/pdf" required>
+        <label for="cover">Image de couverture (facultatif — sinon une couverture est générée automatiquement)</label><input id="cover" type="file" accept="image/png,image/jpeg,image/webp">
+        <p class="hint">Format conseillé : portrait 2:3 (par exemple 800 × 1200 px), 5 Mo maximum.</p>
+        <label><input id="published" type="checkbox" checked> Publier tout de suite</label>
+        <div class="row" style="margin-top:14px"><button class="gold" type="submit" id="saveBtn">Ajouter le livre</button></div>
+        <div class="msg" id="bookMsg" role="status"></div>
+      </form>
+    </div>
+    <div class="card"><h2>Livres ajoutés</h2><div id="list"><p class="hint">Chargement…</p></div></div>
+  </div>
+</div>
+<script src="./config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js"></script>
+<script src="./admin.js"></script>
+</body>
+</html>

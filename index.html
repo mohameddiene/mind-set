@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Mind-Set — apprendre à se connaître, comprendre et évoluer.">
+  <title>Mind-Set — Développe ton potentiel</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Mind-Set accueil">
+        <span class="brand-mark"><img src="./assets/logo.svg" alt="" width="43" height="43"></span>
+        <span><strong>Mind-Set</strong><small>Apprendre · Comprendre · Évoluer</small></span>
+      </a>
+      <div class="top-actions">
+        <button id="installBtn" class="install-btn"><span aria-hidden="true">⇩</span> Installer</button>
+        <button class="icon-btn" id="notificationBtn" aria-label="Notifications">♧</button>
+        <button class="avatar" id="profileShortcut" aria-label="Mon profil">U</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="page active" id="home">
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">TON ESPACE D'ÉVOLUTION</span>
+            <h1>Chaque jour,<br>deviens une <em>meilleure version</em> de toi-même.</h1>
+            <p>Comprends ton esprit. Développe tes capacités. Avance à ton rythme.</p>
+            <a class="primary-btn" href="#library">Explorer la bibliothèque <span>→</span></a>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="person">●</div></div>
+          <div class="hero-quote">“Crois en toi : chaque progrès compte.”</div>
+        </section>
+
+        <section class="daily-card">
+          <div class="daily-icon">✦</div>
+          <div><span class="eyebrow">PENSÉE DU JOUR</span><h2 id="dailyQuote">Apprendre à se connaître est le premier pas vers l'évolution.</h2></div>
+        </section>
+
+        <section class="section-head"><div><span class="eyebrow">DÉCOUVRIR</span><h2>Explore les catégories</h2></div><a href="#library" class="text-link">Tout voir →</a></section>
+        <div class="category-grid" id="categoryGrid"></div>
+
+        <section class="section-head"><div><span class="eyebrow">TA LECTURE</span><h2>Reprendre ma lecture</h2></div></section>
+        <div class="resume-card" id="resumeCard"><div class="book-cover mini-cover">MIND<br><b>SET</b></div><div class="resume-info"><strong>Découvrir Mind-Set</strong><p>Choisis un livre pour commencer ton parcours.</p><div class="progress-track"><span style="width:0%"></span></div></div><a class="round-arrow" href="#library" aria-label="Ouvrir la bibliothèque">→</a></div>
+      </section>
+
+      <section class="page" id="library">
+        <div class="page-heading"><span class="eyebrow">APPRENDS À TON RYTHME</span><h1>Bibliothèque</h1><p>Des livres et des guides pour comprendre, apprendre et progresser.</p></div>
+        <div class="search-row"><input id="searchInput" type="search" placeholder="Rechercher un livre, un thème…" aria-label="Rechercher"><button id="searchClear" aria-label="Effacer">×</button></div>
+        <div class="filter-row" id="filterRow"></div>
+        <div class="book-grid" id="bookGrid"></div>
+      </section>
+
+      <section class="page" id="guides">
+        <div class="page-heading"><span class="eyebrow">DES OUTILS CONCRETS</span><h1>Guides pratiques</h1><p>Des formats courts pour appliquer une idée dans ton quotidien.</p></div>
+        <div class="guide-grid" id="guideGrid"></div>
+      </section>
+
+      <section class="page" id="exercises">
+        <div class="page-heading"><span class="eyebrow">PASSE À L'ACTION</span><h1>Exercices</h1><p>De petites pratiques régulières pour entraîner tes habitudes et ta réflexion.</p></div>
+        <div class="exercise-list" id="exerciseList"></div>
+      </section>
+
+      <section class="page" id="quiz">
+        <div class="page-heading"><span class="eyebrow">TESTE TES CONNAISSANCES</span><h1>Quiz</h1><p>Vérifie ce que tu as retenu. Les résultats sont enregistrés sur cet appareil.</p></div>
+        <div class="quiz-card"><span class="quiz-symbol">?</span><h2>Quiz de découverte</h2><p>Quelques questions pour commencer à explorer les notions de développement personnel.</p><button class="primary-btn" id="startQuiz">Commencer le quiz →</button><div id="quizArea"></div></div>
+      </section>
+
+      <section class="page" id="community">
+        <div class="page-heading"><span class="eyebrow">PARTAGER ET PROGRESSER</span><h1>Communauté</h1><p>Un espace pour partager des réflexions constructives et des encouragements.</p></div>
+        <div class="notice-card"><strong>Un espace respectueux</strong><p>La communauté pourra être activée après la mise en place de la modération et des règles de publication. Aucun message public n'est envoyé depuis cette version de démarrage.</p></div>
+        <div class="community-prompt"><span>✦</span><div><strong>Une question à méditer</strong><p>Quelle petite habitude pourrait améliorer ta journée aujourd'hui ?</p></div></div>
+      </section>
+
+      <section class="page" id="progress">
+        <div class="page-heading"><span class="eyebrow">TON CHEMINEMENT</span><h1>Ma progression</h1><p>Observe tes lectures et tes activités au fil du temps.</p></div>
+        <div class="stats-grid"><div class="stat-card"><strong id="booksRead">0</strong><span>Livres terminés</span></div><div class="stat-card"><strong id="readCount">0</strong><span>Lectures ouvertes</span></div><div class="stat-card"><strong id="exerciseCount">0</strong><span>Exercices terminés</span></div></div>
+        <div class="notice-card"><strong>Ta progression est enregistrée localement</strong><p>Cette version de départ conserve les données sur cet appareil. La synchronisation entre plusieurs appareils nécessitera la configuration de Supabase.</p></div>
+        <h2 class="subheading">Mes activités récentes</h2><div id="activityList" class="activity-list"></div>
+      </section>
+
+      <section class="page" id="profile">
+        <div class="page-heading"><span class="eyebrow">TON ESPACE PERSONNEL</span><h1>Mon profil</h1><p>Personnalise ton expérience Mind-Set.</p></div>
+        <div class="profile-card"><div class="profile-avatar">U</div><div><strong id="profileName">Utilisateur</strong><p>Profil local — synchronisation à configurer</p></div></div>
+        <form id="profileForm" class="form-card"><label>Comment veux-tu qu'on t'appelle ?<input id="nameInput" maxlength="40" placeholder="Ton prénom"></label><label>Langue préférée<select id="languageSelect"><option value="fr">Français</option><option value="en">English</option><option value="wo">Wolof</option></select></label><button class="primary-btn" type="submit">Enregistrer mon profil</button></form>
+        <div class="settings-card"><h3>Préférences</h3><label class="toggle-row">Mode sombre <input type="checkbox" id="darkToggle"></label><label class="toggle-row">Rappel de lecture <input type="checkbox" id="readingReminder" checked></label><label class="toggle-row">Pensée du jour <input type="checkbox" id="quoteReminder" checked></label></div>
+        <button class="secondary-btn" id="feedbackBtn">Donner mon avis sur Mind-Set</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <a href="#home" data-nav="home" class="nav-item active"><span>⌂</span><small>Accueil</small></a>
+      <a href="#library" data-nav="library" class="nav-item"><span>▤</span><small>Livres</small></a>
+      <a href="#exercises" data-nav="exercises" class="nav-item"><span>✧</span><small>Exercices</small></a>
+      <a href="#progress" data-nav="progress" class="nav-item"><span>▥</span><small>Progrès</small></a>
+      <a href="#profile" data-nav="profile" class="nav-item"><span>◉</span><small>Profil</small></a>
+    </nav>
+  </div>
+
+  <dialog id="readerDialog" class="reader-dialog"><div class="dialog-head"><span class="eyebrow">LECTURE</span><button class="icon-btn" id="closeReader" aria-label="Fermer">×</button></div><div id="readerContent"></div></dialog>
+  <dialog id="feedbackDialog" class="reader-dialog"><div class="dialog-head"><span class="eyebrow">TON AVIS</span><button class="icon-btn" id="closeFeedback" aria-label="Fermer">×</button></div><h2>Que penses-tu de Mind-Set ?</h2><p>Dans cette version de départ, tu peux nous laisser une note et une suggestion sur cet appareil.</p><form id="feedbackForm"><label>Ta note<select id="feedbackRating"><option value="5">★★★★★ — Excellent</option><option value="4">★★★★ — Très bien</option><option value="3">★★★ — Bien</option><option value="2">★★ — À améliorer</option><option value="1">★ — Insuffisant</option></select></label><label>Ton commentaire<textarea id="feedbackText" rows="4" placeholder="Ton avis…"></textarea></label><button class="primary-btn">Enregistrer mon avis</button></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js"></script>
+  <script src="./covers.js"></script>
+  <script src="./content/book-1-part1.js"></script>
+  <script src="./content/book-1-part2.js"></script>
+  <script src="./content/book-1-part3.js"></script>
+  <script src="./content/book-2.js"></script>
+  <script src="./content/book-3.js"></script>
+  <script src="./content/book-4.js"></script>
+  <script src="./content/book-5.js"></script>
+  <script src="./content/book-6.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
